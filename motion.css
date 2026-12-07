@@ -180,3 +180,30 @@ html[data-theme="light"] .race-hero .eyebrow,
 html[data-theme="light"] .next-race-timer .eyebrow{color:#d8f36a}
 html[data-theme="light"] .race-hero a,
 html[data-theme="light"] .next-race-timer a{color:#d8f36a}
+
+/* Image resilience, responsive framing and theme-safe attribution. */
+.sm-image-fallback{
+ display:flex!important;align-items:flex-end;justify-content:flex-start;
+ width:100%;min-height:190px;aspect-ratio:16/10;overflow:hidden;
+ padding:clamp(14px,2vw,24px);box-sizing:border-box;
+ background:linear-gradient(135deg,#142019 0%,#34463a 58%,#76503c 100%);
+ color:#f5f1e8!important;font:500 clamp(15px,2vw,26px)/1.05 Georgia,serif;
+ letter-spacing:-.025em;text-wrap:balance;
+}
+.sm-image-fallback.thumb{height:210px;min-height:210px;aspect-ratio:auto}
+.sm-image-fallback.report-hero{height:400px;min-height:240px;aspect-ratio:auto}
+@media(max-width:800px){
+ .sm-image-fallback.thumb{height:260px;min-height:240px}
+ .sm-image-fallback.report-hero{height:240px;min-height:220px}
+}
+.page-hero-image{min-height:180px}
+.image-credit,.report-credit,.image-credit a,.report-credit a,
+.editorial-gallery figcaption,.editorial-gallery .image-credit{color:var(--muted)}
+html[data-theme="light"] .image-credit,
+html[data-theme="light"] .report-credit,
+html[data-theme="light"] .editorial-gallery figcaption,
+html[data-theme="light"] .editorial-gallery .image-credit{color:#454940}
+html[data-theme="dark"] .image-credit,
+html[data-theme="dark"] .report-credit,
+html[data-theme="dark"] .editorial-gallery figcaption,
+html[data-theme="dark"] .editorial-gallery .image-credit{color:#c7c5bc}
