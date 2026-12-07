@@ -69,3 +69,114 @@ html[data-theme="dark"] .theme-toggle{background:var(--signal);color:#10120f;bor
 img{max-width:100%}img.image-unavailable{visibility:hidden}.card-visual,.editorial-gallery figure,.story{min-width:0}
 @media(max-width:760px){.race-week-lead{grid-template-columns:1fr;gap:22px}.race-week-image img{min-height:220px}.theme-toggle{right:12px!important;bottom:12px!important;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){body{transition:none}.theme-toggle{transition:none}}
+
+
+/* ACCESSIBILITY PASS — consistent contrast in both themes */
+html[data-theme="light"]{
+  --paper:#f1eee6;
+  --ink:#171816;
+  --forest:#24342b;
+  --signal:#b93820;
+  --moss:#465b3f;
+  --soft:#d5d0c4;
+  --mist:#e2ded3;
+  --line:rgba(23,24,22,.25);
+  --surface:#fffdf7;
+  --muted:#454940;
+}
+html[data-theme="dark"]{
+  --paper:#10120f;
+  --ink:#eeeae0;
+  --forest:#1b241e;
+  --signal:#d8f36a;
+  --moss:#93a989;
+  --soft:#3c433b;
+  --mist:#222821;
+  --line:rgba(238,234,224,.25);
+  --surface:#191d19;
+  --muted:#c7c5bc;
+}
+/* Restore strong readable text where legacy styles used fixed grey values. */
+html[data-theme="light"] .intro,
+html[data-theme="light"] .race-week-lead p,
+html[data-theme="light"] .story p,
+html[data-theme="light"] .section-head p,
+html[data-theme="light"] .feed-item p,
+html[data-theme="light"] .assumption,
+html[data-theme="light"] .caption,
+html[data-theme="light"] .archive-note,
+html[data-theme="light"] .article-copy,
+html[data-theme="light"] .incident-card p,
+html[data-theme="light"] .driver-card p,
+html[data-theme="light"] .policy-copy,
+html[data-theme="light"] .freshness,
+html[data-theme="light"] .meta-row,
+html[data-theme="light"] .source,
+html[data-theme="light"] .image-credit,
+html[data-theme="light"] .source-ledger,
+html[data-theme="light"] .ledger-row,
+html[data-theme="light"] .report-copy,
+html[data-theme="light"] .report-copy p,
+html[data-theme="light"] .detail-body,
+html[data-theme="light"] .detail-body p,
+html[data-theme="light"] .side-block,
+html[data-theme="light"] .side-block p{
+  color:var(--muted);
+}
+html[data-theme="light"] .panel{
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+}
+html[data-theme="light"] .panel h1,
+html[data-theme="light"] .panel h2,
+html[data-theme="light"] .panel h3,
+html[data-theme="light"] .panel strong{color:var(--ink)}
+html[data-theme="light"] .panel p{color:var(--muted);opacity:1}
+html[data-theme="light"] .panel .eyebrow,
+html[data-theme="light"] .race-hero .eyebrow,
+html[data-theme="light"] .race-detail .source a,
+html[data-theme="light"] .race-detail .source{color:var(--signal)}
+html[data-theme="light"] .notice{background:#fffdf7;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .notice p{color:var(--muted)}
+html[data-theme="light"] .table th,
+html[data-theme="light"] .table td,
+html[data-theme="light"] .classification-table th,
+html[data-theme="light"] .classification-table td{color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .classification-table tr:first-child{background:rgba(70,91,63,.09)}
+html[data-theme="light"] .bar{background:#d5d0c4}
+html[data-theme="light"] .bar span{background:var(--forest)}
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select{background:#fffdf7;color:var(--ink);border-color:rgba(23,24,22,.35)}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder{color:#62665d;opacity:1}
+html[data-theme="light"] .filters button,
+html[data-theme="light"] .credibility-filters button{background:#fffdf7;color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .filters button.active,
+html[data-theme="light"] .credibility-filters button.active{background:var(--forest);color:#fffdf7;border-color:var(--forest)}
+html[data-theme="light"] .pill.confirmed{color:#17613c}
+html[data-theme="light"] .pill.reported{color:#963b20}
+html[data-theme="light"] .pill.speculation{color:#684080}
+html[data-theme="light"] .pill.analysis{color:#205675}
+html[data-theme="light"] .freshness strong,
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .tag{color:var(--signal)}
+html[data-theme="light"] .newsletter{color:#171816}
+html[data-theme="light"] .newsletter .eyebrow,
+html[data-theme="light"] .newsletter h2,
+html[data-theme="light"] .newsletter p{color:#171816}
+html[data-theme="light"] .button{background:#b93820;color:#fff!important}
+html[data-theme="light"] .theme-toggle{background:#24342b;color:#fffdf7;border-color:#24342b}
+html[data-theme="dark"] .theme-toggle{background:#d8f36a;color:#10120f;border-color:#d8f36a}
+/* Keep intentional dark feature panels legible in either mode. */
+html[data-theme="light"] .race-hero,
+html[data-theme="light"] .next-race-timer,
+html[data-theme="light"] .sponsor-panel{background:#24342b;color:#f1eee6}
+html[data-theme="light"] .race-hero p,
+html[data-theme="light"] .next-race-timer p,
+html[data-theme="light"] .sponsor-panel p{color:#e1e3d9}
+html[data-theme="light"] .race-hero .eyebrow,
+html[data-theme="light"] .next-race-timer .eyebrow{color:#d8f36a}
+html[data-theme="light"] .race-hero a,
+html[data-theme="light"] .next-race-timer a{color:#d8f36a}
